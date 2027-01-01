@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}QuizApp — Create timed quizzes. Share one link.{% endblock %}
+
+{% block body %}
+<div class="page-wrapper">
+    <header class="navbar animate-fade-down">
+        <a href="{{ path('app_home') }}" class="brand">QuizApp</a>
+        <nav class="nav-actions">
+            <a href="{{ path('app_login') }}" class="btn btn-outline">Log in</a>
+            <a href="{{ path('app_register') }}" class="btn btn-primary">Sign up</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1 class="hero-title animate-fade-up delay-1">
+            Create timed quizzes. Share one link.
+        </h1>
+        <p class="hero-subtitle animate-fade-up delay-2">
+            Participants join with their name and email, and grading is automatic.
+        </p>
+        <div class="animate-fade-up delay-3">
+            <a href="{{ path('app_register') }}" class="btn btn-primary btn-lg">
+                Create your first quiz
+            </a>
+        </div>
+
+        <section class="features-grid">
+            <article class="feature-card animate-fade-up delay-4">
+                <h2>Schedule</h2>
+                <p>Set the start time and duration.</p>
+            </article>
+            <article class="feature-card animate-fade-up delay-5">
+                <h2>Share</h2>
+                <p>Send one link to everyone.</p>
+            </article>
+            <article class="feature-card animate-fade-up delay-6">
+                <h2>Review</h2>
+                <p>See scores on the scoreboard.</p>
+            </article>
+        </section>
+    </main>
+</div>
+{% endblock %}
