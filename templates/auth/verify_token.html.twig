@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Verify your login — QuizApp{% endblock %}
+
+{% block body %}
+<main class="auth-wrapper">
+    <div class="auth-container animate-fade-up">
+        <h1 class="auth-title">Enter verification token</h1>
+
+        <div class="auth-card">
+            <form method="post" action="{{ path('app_verify_token') }}" id="token-form" novalidate>
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('verify_token') }}">
+                <input type="hidden" name="token" id="token-value">
+
+                <p class="auth-description">
+                    Enter the 6-digit authorization code sent to
+                    <strong class="text-white">{{ email|default('your email') }}</strong>.
+                </p>
+
+                {% if error is defined and error %}
+                    <div class="form-error" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="otp-0">Authorization token</label>
+                    <div class="otp-group" data-otp-group>
+                        {% for i in 0..5 %}
+                            <input
+                                type="text"
+                                id="otp-{{ i }}"
+                                class="otp-input"
+                                inputmode="numeric"
+                                pattern="[0-9]*"
+                                maxlength="1"
+                                autocomplete="{{ i == 0 ? 'one-time-code' : 'off' }}"
+                                aria-label="Digit {{ i + 1 }}"
+                                {{ i == 0 ? 'autofocus' : '' }}
+                            >
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Verify &amp; continue</button>
+
+                <div class="auth-footer auth-footer-split">
+                    <a href="{{ path('app_login') }}">Back to log in</a>
+                    <a href="{{ path('app_resend_token') }}">Resend token</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+{% endblock %}

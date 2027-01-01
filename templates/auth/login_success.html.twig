@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login successful — QuizApp{% endblock %}
+
+{% block body %}
+<main class="auth-wrapper">
+    <div class="auth-container animate-fade-up">
+        <div class="auth-card auth-card-center">
+            <svg class="checkmark" viewBox="0 0 52 52" aria-hidden="true">
+                <circle class="checkmark-circle" cx="26" cy="26" r="24" fill="none"/>
+                <path class="checkmark-check" fill="none" d="M14 27l7 7 16-16"/>
+            </svg>
+
+            <h1 class="auth-title-center">Login successful</h1>
+
+            <p class="auth-description">
+                {% if app.user %}
+                    Welcome back, <strong class="text-white">{{ app.user.fullName|default(app.user.userIdentifier) }}</strong>.
+                {% else %}
+                    Your account has been verified.
+                {% endif %}
+                You are ready to manage your timed quizzes.
+            </p>
+
+            <a href="{{ path('app_dashboard') }}" class="btn btn-primary btn-block">
+                Go to dashboard
+            </a>
+
+            <p class="auth-footer">
+                <a href="{{ path('app_logout') }}">Log out</a>
+            </p>
+        </div>
+    </div>
+</main>
+{% endblock %}
