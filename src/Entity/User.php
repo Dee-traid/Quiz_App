@@ -9,7 +9,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Table(name: "users")]
 #[UniqueEntity(field: ['email'], message: 'Email already registered.')]
 #[UniqueEntity(field: ['id'], message: 'Id exists, Try again.')]
-class UserPhp
+class User
 {
     #[ORM\Id]
     #[ORM\Column(length: 50, type: 'string')]
