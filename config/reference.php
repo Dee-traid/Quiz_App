@@ -170,6 +170,25 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         marshaller?: scalar|Param|null, // The marshaller service to use for this pool. // Resolved at compile time
  *     }>,
  * }
+ * @psalm-type AssetConfig = bool|array{
+ *     enabled?: bool|Param, // Resolved at compile time // Default: true
+ *     strict_mode?: bool|Param, // Throw an exception if an entry is missing from the manifest.json. // Resolved at compile time // Default: false
+ *     version_strategy?: scalar|Param|null, // Resolved at compile time // Default: null
+ *     version?: scalar|Param|null, // Default: null
+ *     version_format?: scalar|Param|null, // Default: "%%s?%%s"
+ *     json_manifest_path?: scalar|Param|null, // Default: null
+ *     base_path?: scalar|Param|null, // Default: ""
+ *     base_urls?: Param|string|list<scalar|Param|null>,
+ *     packages?: array<array{ // Default: []
+ *         strict_mode?: bool|Param, // Throw an exception if an entry is missing from the manifest.json. // Resolved at compile time // Default: false
+ *         version_strategy?: scalar|Param|null, // Resolved at compile time // Default: null
+ *         version?: scalar|Param|null,
+ *         version_format?: scalar|Param|null, // Default: null
+ *         json_manifest_path?: scalar|Param|null, // Default: null
+ *         base_path?: scalar|Param|null, // Default: ""
+ *         base_urls?: Param|string|list<scalar|Param|null>,
+ *     }>,
+ * }
  * @psalm-type ValidationConfig = bool|array{
  *     enabled?: bool|Param, // Resolved at compile time // Default: true
  *     enable_attributes?: bool|Param, // Resolved at compile time // Default: true
@@ -263,7 +282,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     },
  *     workflows?: mixed,
  *     router?: RouterConfig,
- *     assets?: mixed,
+ *     assets?: AssetConfig,
  *     asset_mapper?: mixed,
  *     translator?: mixed,
  *     validation?: ValidationConfig,
@@ -769,6 +788,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     services?: ServicesConfig,
  *     router?: RouterConfig,
  *     cache?: CacheConfig,
+ *     asset?: AssetConfig,
  *     validation?: ValidationConfig,
  *     framework?: FrameworkConfig,
  *     twig?: TwigConfig,
@@ -780,6 +800,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         services?: ServicesConfig,
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
+ *         asset?: AssetConfig,
  *         validation?: ValidationConfig,
  *         framework?: FrameworkConfig,
  *         maker?: MakerConfig,
@@ -793,6 +814,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         services?: ServicesConfig,
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
+ *         asset?: AssetConfig,
  *         validation?: ValidationConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
@@ -805,6 +827,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         services?: ServicesConfig,
  *         router?: RouterConfig,
  *         cache?: CacheConfig,
+ *         asset?: AssetConfig,
  *         validation?: ValidationConfig,
  *         framework?: FrameworkConfig,
  *         twig?: TwigConfig,
